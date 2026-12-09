@@ -38,6 +38,10 @@ jobs:
             dist/github-snake.svg
             dist/github-snake-dark.svg?palette=github-dark
 
+      # snk runs in Docker and leaves dist/ owned by root
+      - name: Fix dist ownership
+        run: sudo chown -R "$(id -u):$(id -g)" dist
+
       - name: Stats card
         uses: readme-tools/github-readme-stats-action@v2
         with:
