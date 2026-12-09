@@ -54,7 +54,7 @@ jobs:
         uses: readme-tools/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&${{ env.CARD_STYLE }}
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&hide=jupyter%20notebook&${{ env.CARD_STYLE }}
           path: dist/top-langs.svg
           token: ${{ env.STATS_TOKEN }}
 
