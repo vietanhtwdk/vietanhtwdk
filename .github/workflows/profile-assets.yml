@@ -42,6 +42,16 @@ jobs:
       - name: Fix dist ownership
         run: sudo chown -R "$(id -u):$(id -g)" dist
 
+      # Diagnostics only: shows which token is used and its scopes (never the token itself)
+      - name: Check stats token
+        env:
+          GH_TOKEN: ${{ env.STATS_TOKEN }}
+        run: |
+          if [ -z "${{ secrets.STATS_TOKEN }}" ]; then echo "STATS_TOKEN not set -> using GITHUB_TOKEN (public data only)"; exit 0; fi
+          scopes=$(curl -sI -H "Authorization: token $GH_TOKEN" https://api.github.com/user | grep -i '^x-oauth-scopes:' || true)
+          echo "PAT user: $(gh api user -q .login 2>&1)"
+          echo "PAT ${scopes:-x-oauth-scopes: <none - fine-grained or invalid token>}"
+
       - name: Stats card
         uses: readme-tools/github-readme-stats-action@v2
         with:
