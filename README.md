@@ -18,14 +18,22 @@
 
 ### 🧑‍💻 About me
 
-- ☁️ Working on **private cloud & platform engineering** — OpenStack, Vmware VCF, Kubernetes
+- ☁️ Working on **private cloud & platform engineering** — OpenStack, VMware VCF, Kubernetes
 - ☸️ Certified Kubernetes Administrator & Security Specialist (**CKA**, **CKS**)
 - ⚙️ Red Hat Certified Specialist in **Ansible Automation**
-- 🤖 Tinkering with bots, automation and AI side projects
+- 🧠 Exploring **AI agents & MCP tooling** for cloud operations
+- 📱 Hacking on Android recoveries and router firmware (OpenWrt) in my spare time
 - 🎮 Occasionally making games with **Godot**
 - 🌱 Always learning something new
 
 ### 🧰 Tech stack
+
+<p align="center">
+  <img src="https://img.shields.io/badge/OpenStack-ED1944?style=for-the-badge&logo=openstack&logoColor=white" alt="OpenStack"/>
+  <img src="https://img.shields.io/badge/VMware%20VCF-607078?style=for-the-badge&logo=vmware&logoColor=white" alt="VMware VCF"/>
+  <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Kubernetes"/>
+  <img src="https://img.shields.io/badge/Ansible-EE0000?style=for-the-badge&logo=ansible&logoColor=white" alt="Ansible"/>
+</p>
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=linux,bash,docker,kubernetes,terraform,ansible,grafana,prometheus,githubactions&perline=9" />
@@ -49,23 +57,30 @@
 
 ### 📊 GitHub stats
 
+<!-- Cards are generated daily by .github/workflows/profile-assets.yml -->
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=vietanhtwdk&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=vietanhtwdk&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" />
+  <img height="165" src="https://raw.githubusercontent.com/vietanhtwdk/vietanhtwdk/output/stats.svg" alt="GitHub stats" />
+  <img height="165" src="https://raw.githubusercontent.com/vietanhtwdk/vietanhtwdk/output/top-langs.svg" alt="Top languages" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=vietanhtwdk&theme=tokyonight&hide_border=true" />
+  <img src="https://streak-stats.demolab.com?user=vietanhtwdk&theme=tokyonight&hide_border=true" alt="GitHub streak" />
 </p>
 
-<!-- ### 📌 Featured projects
+<!-- Featured projects temporarily disabled
+### 📌 Featured projects
 
 <p align="center">
-  <a href="https://github.com/vietanhtwdk/tabby-config-manager"><img src="https://github-readme-stats.vercel.app/api/pin/?username=vietanhtwdk&repo=tabby-config-manager&theme=tokyonight&hide_border=true" /></a>
-  <a href="https://github.com/vietanhtwdk/vietanht-terraform"><img src="https://github-readme-stats.vercel.app/api/pin/?username=vietanhtwdk&repo=vietanht-terraform&theme=tokyonight&hide_border=true" /></a>
-  <a href="https://github.com/vietanhtwdk/Auto-Bot"><img src="https://github-readme-stats.vercel.app/api/pin/?username=vietanhtwdk&repo=Auto-Bot&theme=tokyonight&hide_border=true" /></a>
-  <a href="https://github.com/vietanhtwdk/Tank-2D"><img src="https://github-readme-stats.vercel.app/api/pin/?username=vietanhtwdk&repo=Tank-2D&theme=tokyonight&hide_border=true" /></a>
-</p> -->
+  <a href="https://github.com/vietanhtwdk/firmware-xiaomi-cr881x"><img width="400" src="https://raw.githubusercontent.com/vietanhtwdk/vietanhtwdk/output/pin-firmware-xiaomi-cr881x.svg" alt="firmware-xiaomi-cr881x" /></a>
+  <a href="https://github.com/vietanhtwdk/android_device_oneplus_pagani-AERA"><img width="400" src="https://raw.githubusercontent.com/vietanhtwdk/vietanhtwdk/output/pin-android_device_oneplus_pagani-AERA.svg" alt="android_device_oneplus_pagani-AERA" /></a>
+  <br/>
+  <a href="https://github.com/vietanhtwdk/tabby-config-manager"><img width="400" src="https://raw.githubusercontent.com/vietanhtwdk/vietanhtwdk/output/pin-tabby-config-manager.svg" alt="tabby-config-manager" /></a>
+  <a href="https://github.com/vietanhtwdk/vietanht-terraform"><img width="400" src="https://raw.githubusercontent.com/vietanhtwdk/vietanhtwdk/output/pin-vietanht-terraform.svg" alt="vietanht-terraform" /></a>
+  <br/>
+  <a href="https://github.com/vietanhtwdk/Auto-Bot"><img width="400" src="https://raw.githubusercontent.com/vietanhtwdk/vietanhtwdk/output/pin-Auto-Bot.svg" alt="Auto-Bot" /></a>
+  <a href="https://github.com/vietanhtwdk/Tank-2D"><img width="400" src="https://raw.githubusercontent.com/vietanhtwdk/vietanhtwdk/output/pin-Tank-2D.svg" alt="Tank-2D" /></a>
+</p>
+-->
 
 ### 🐍 Contribution snake
 

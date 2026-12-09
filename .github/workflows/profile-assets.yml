@@ -1,0 +1,112 @@
+name: Generate profile assets
+
+# Builds every generated image used by README.md (snake, stats cards, pinned
+# repo cards) and publishes them together to the `output` branch.
+# They must be built in ONE workflow: the publish step replaces the whole
+# `output` branch, so a second workflow would wipe the other's files.
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: true
+
+env:
+  # Optional: add a PAT (scopes: repo, read:user) as the STATS_TOKEN secret to
+  # include private contributions. Falls back to the workflow token.
+  STATS_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+  CARD_STYLE: theme=tokyonight&hide_border=true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Contribution snake
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark
+
+      - name: Stats card
+        uses: readme-tools/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&count_private=true&include_all_commits=true&${{ env.CARD_STYLE }}
+          path: dist/stats.svg
+          token: ${{ env.STATS_TOKEN }}
+
+      - name: Top languages card
+        uses: readme-tools/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&${{ env.CARD_STYLE }}
+          path: dist/top-langs.svg
+          token: ${{ env.STATS_TOKEN }}
+
+      # Featured project pins: temporarily disabled (re-enable together with README section)
+#       - name: Pin - firmware-xiaomi-cr881x
+#         uses: readme-tools/github-readme-stats-action@v2
+#         with:
+#           card: pin
+#           options: username=${{ github.repository_owner }}&repo=firmware-xiaomi-cr881x&${{ env.CARD_STYLE }}
+#           path: dist/pin-firmware-xiaomi-cr881x.svg
+#           token: ${{ env.STATS_TOKEN }}
+#
+#       - name: Pin - android_device_oneplus_pagani-AERA
+#         uses: readme-tools/github-readme-stats-action@v2
+#         with:
+#           card: pin
+#           options: username=${{ github.repository_owner }}&repo=android_device_oneplus_pagani-AERA&${{ env.CARD_STYLE }}
+#           path: dist/pin-android_device_oneplus_pagani-AERA.svg
+#           token: ${{ env.STATS_TOKEN }}
+#
+#       - name: Pin - tabby-config-manager
+#         uses: readme-tools/github-readme-stats-action@v2
+#         with:
+#           card: pin
+#           options: username=${{ github.repository_owner }}&repo=tabby-config-manager&${{ env.CARD_STYLE }}
+#           path: dist/pin-tabby-config-manager.svg
+#           token: ${{ env.STATS_TOKEN }}
+#
+#       - name: Pin - vietanht-terraform
+#         uses: readme-tools/github-readme-stats-action@v2
+#         with:
+#           card: pin
+#           options: username=${{ github.repository_owner }}&repo=vietanht-terraform&${{ env.CARD_STYLE }}
+#           path: dist/pin-vietanht-terraform.svg
+#           token: ${{ env.STATS_TOKEN }}
+#
+#       - name: Pin - Auto-Bot
+#         uses: readme-tools/github-readme-stats-action@v2
+#         with:
+#           card: pin
+#           options: username=${{ github.repository_owner }}&repo=Auto-Bot&${{ env.CARD_STYLE }}
+#           path: dist/pin-Auto-Bot.svg
+#           token: ${{ env.STATS_TOKEN }}
+#
+#       - name: Pin - Tank-2D
+#         uses: readme-tools/github-readme-stats-action@v2
+#         with:
+#           card: pin
+#           options: username=${{ github.repository_owner }}&repo=Tank-2D&${{ env.CARD_STYLE }}
+#           path: dist/pin-Tank-2D.svg
+#           token: ${{ env.STATS_TOKEN }}
+
+      - name: Publish to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
